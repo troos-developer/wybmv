@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surprise!❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .popup {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        animation: popIn 0.5s ease;
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+      }
+
+      button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      .yes {
+        background: #ff4d6d;
+        color: white;
+      }
+      .no {
+        background: #ccc;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .welcome {
+        color: #ff2f6e;
+        text-shadow: 2px 2px 0px #ffd6df;
+        font-family: "Pacifico", cursive;
+        font-size: 3rem;
+        color: #ff4d6d;
+        text-align: center;
+        animation: fadeIn 1s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .message {
+        color: #444;
+        max-width: 700px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 1s ease;
+      }
+
+      .valentine {
+        text-shadow: 1px 1px 0px #ffd6df;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ff4d6d;
+        margin-top: 20px;
+      }
+
+      .form-buttons button {
+        background: #ff4d6d;
+        color: white;
+      }
+
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti" class="hidden"></canvas>
+
+    <div class="popup" id="questionBox">
+      <h1>Are you Troos' girlfriend?</h1>
+      <button class="yes" onclick="yesClicked()">Yes</button>
+      <button class="no" onclick="noClicked()">No</button>
+    </div>
+
+    <div class="popup hidden" id="noBox">
+      <h1>Nah get out of here bro, this isn't your business!</h1>
+      <button class="yes" onclick="tryAgain()">Try again</button>
+    </div>
+
+    <div class="hidden" id="welcomeBox">
+      <div class="welcome">WELCOME BASSIE ♥️</div>
+    </div>
+
+    <div class="hidden message" id="messageBox">
+      <p style="color: #444444; font-size: 1.05rem; line-height: 1.7">
+        Bassie, I really just want you to know how happy I am to have you in my
+        life and I’ve told you that before. Since you came into my world, things
+        have felt calmer and softer in a way I can’t fully explain. Being with
+        you gives me peace, the kind that makes everything else quiet down. You
+        make my days feel lighter and my heart feel safe, and I’m genuinely
+        grateful for you and for us. I’m so glad I get to do life with you.
+      </p>
+
+      <div class="valentine">Will you be my Valentine? ❤️</div>
+
+      <form
+        action="https://formspree.io/f/xnqyrbln"
+        method="POST"
+        class="form-buttons"
+      >
+        <input type="hidden" name="name" value="Basetsana Mokwena" />
+        <input
+          type="hidden"
+          name="email"
+          value="mokwenabasetsana022@gmail.com"
+        />
+        <input type="hidden" name="response_type" value="Valentine Response" />
+
+        <button type="submit" name="answer" value="Yes">Yes</button>
+        <button type="submit" name="answer" value="Also Yes">Yes (Thought "No"? 🤔Jokes on you)</button>
+      </form>
+    </div>
+
+    <script>
+      const questionBox = document.getElementById("questionBox");
+      const noBox = document.getElementById("noBox");
+      const welcomeBox = document.getElementById("welcomeBox");
+      const messageBox = document.getElementById("messageBox");
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      let confettiPieces = [];
+
+      function yesClicked() {
+        questionBox.classList.add("hidden");
+        canvas.classList.remove("hidden");
+        welcomeBox.classList.remove("hidden");
+        startConfetti();
+
+        setTimeout(() => {
+          welcomeBox.classList.add("hidden");
+          messageBox.classList.remove("hidden");
+          stopConfetti();
+        }, 5000);
+      }
+
+      function noClicked() {
+        questionBox.classList.add("hidden");
+        noBox.classList.remove("hidden");
+      }
+
+      function tryAgain() {
+        noBox.classList.add("hidden");
+        questionBox.classList.remove("hidden");
+      }
+
+      function startConfetti() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        confettiPieces = Array.from({ length: 150 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 40 + 10,
+          color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+        }));
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiPieces.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          p.y += Math.cos(p.d) + 3;
+          if (p.y > canvas.height) p.y = -10;
+        });
+        requestAnimationFrame(animateConfetti);
+      }
+
+      function stopConfetti() {
+        setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 100);
+      }
+    </script>
+  </body>
+</html>
